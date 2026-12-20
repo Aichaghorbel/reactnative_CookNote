@@ -12,8 +12,8 @@ Projet du module **Cross Platform React Native** — binôme **Aicha & Khawla**.
 
 ```bash
 npm install
-npx react-native start        # Metro
-npx react-native run-android  # dans un 2e terminal, émulateur ou appareil connecté
+npx react-native start        
+npx react-native run-android  # dans un 2e terminal, émulateur ou appareil connect
 ```
 
 Autres commandes : `npm test` (tests unitaires), `npx tsc --noEmit` (vérification TypeScript), `npm run lint`.
@@ -48,6 +48,4 @@ Règle d'architecture : les écrans n'accèdent jamais directement au JSON ni à
 | 5 | Aicha | Liste de courses et persistance | `feature/shopping-persistence` |
 | 6 | Khawla | Carnet et fonctionnalités natives | `feature/journal-profile-native` |
 
-## Avancement
 
-- [x] Tâche 1 — Architecture et données
