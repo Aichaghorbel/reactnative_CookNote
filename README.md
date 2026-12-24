@@ -4,7 +4,7 @@ Application mobile de recettes, liste de courses et carnet de cuisine pour étud
 Projet du module **Cross Platform React Native** — binôme **Aicha & Khawla**.
 
 - **Type de projet :** React Native **CLI** 
-- **Navigation :** React Navigation 
+- **Navigation :** React Navigation (choix adapté à un projet React Native CLI nu sans Expo, avec typage strict via `ParamList`, piles imbriquées, onglets et modale native via `react-native-screens`)
 - **État / persistance :** Zustand + MMKV 
 - **100 % local :** aucun backend, aucun appel réseau
 
