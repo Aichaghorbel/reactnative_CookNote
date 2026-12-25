@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
 import { Button, Text } from '@/components/atoms';
@@ -31,7 +32,7 @@ const validate = (values: Values): Partial<Record<Field, string>> => ({
 export function RegisterScreen({
   navigation,
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
-  const { colors } = useTheme();
+  const { colors, radius, spacing } = useTheme();
   const [values, setValues] = useState<Values>(INITIAL);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const { status, error, register, resetStatus } = useAuthStore(
@@ -68,29 +69,89 @@ export function RegisterScreen({
       scrollable
       safeBottom
     >
-      <FormField label="Nom" autoCapitalize="words" {...field('name')} />
-      <FormField
-        label="Email"
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoCorrect={false}
-        {...field('email')}
-      />
-      <PasswordInput
-        placeholder="Mot de passe (8 caractères minimum)"
-        accessibilityLabel="Mot de passe"
-        autoCapitalize="none"
-        {...field('password')}
-      />
-      <PasswordInput
-        placeholder="Confirmer le mot de passe"
-        accessibilityLabel="Confirmer le mot de passe"
-        autoCapitalize="none"
-        onSubmitEditing={submit}
-        {...field('confirmation')}
-      />
-      {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
-      <Button title="S'inscrire" onPress={submit} loading={status === 'loading'} />
+      <View style={{ gap: spacing.xs }}>
+        <Text variant="title" style={{ color: colors.primary }}>
+          Bienvenue !
+        </Text>
+        <Text variant="body" muted>
+          Créez votre compte local. Vos données restent enregistrées sur votre téléphone.
+        </Text>
+      </View>
+
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            borderRadius: radius.lg,
+            padding: spacing.lg,
+            gap: spacing.md,
+          },
+        ]}
+      >
+        <FormField
+          label="Nom"
+          placeholder="Votre prénom"
+          autoCapitalize="words"
+          {...field('name')}
+        />
+        <FormField
+          label="Email"
+          placeholder="etudiant@exemple.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          {...field('email')}
+        />
+        <View style={{ gap: spacing.xs }}>
+          <Text variant="caption" style={[styles.label, { color: colors.textMuted }]}>
+            Mot de passe
+          </Text>
+          <PasswordInput
+            placeholder="8 caractères minimum"
+            accessibilityLabel="Mot de passe"
+            autoCapitalize="none"
+            {...field('password')}
+          />
+        </View>
+        <View style={{ gap: spacing.xs }}>
+          <Text variant="caption" style={[styles.label, { color: colors.textMuted }]}>
+            Confirmation
+          </Text>
+          <PasswordInput
+            placeholder="Confirmer le mot de passe"
+            accessibilityLabel="Confirmer le mot de passe"
+            autoCapitalize="none"
+            onSubmitEditing={submit}
+            {...field('confirmation')}
+          />
+        </View>
+        {error ? (
+          <Text variant="caption" style={[styles.errorText, { color: colors.danger }]}>
+            {error}
+          </Text>
+        ) : null}
+        <Button title="S'inscrire" onPress={submit} loading={status === 'loading'} />
+      </View>
     </AppLayout>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    borderWidth: 1,
+    elevation: 2,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+  },
+  label: {
+    fontWeight: '600',
+  },
+  errorText: {
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+});
