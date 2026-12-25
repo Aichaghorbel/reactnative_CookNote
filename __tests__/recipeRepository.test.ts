@@ -37,7 +37,7 @@ describe('catalogue JSON', () => {
 
 describe('recipeRepository', () => {
   it('getAll renvoie tout le catalogue', async () => {
-    expect((await recipeRepository.getAll()).length).toBe(20);
+    expect((await recipeRepository.getAll()).length).toBe(recipesJson.length);
   });
 
   it('getById renvoie la recette demandée', async () => {

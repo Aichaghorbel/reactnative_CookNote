@@ -758,5 +758,342 @@
       "Couper les carottes et le concombre en bâtonnets.",
       "Servir l'houmous avec les légumes."
     ]
+  },
+  {
+    "id": "r-021",
+    "title": "Risotto aux champignons",
+    "category": "plat",
+    "difficulty": "difficile",
+    "durationMin": 45,
+    "servings": 4,
+    "image": "risotto-champignons.jpg",
+    "ingredients": [
+      {
+        "name": "Riz arborio",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Champignons de Paris",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Bouillon de légumes",
+        "quantity": 1,
+        "unit": "l"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Parmesan râpé",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Faire chauffer le bouillon et le garder frémissant pendant toute la cuisson.",
+      "Faire revenir l'oignon émincé dans la moitié du beurre, puis ajouter le riz et le nacrer 2 minutes.",
+      "Incorporer le bouillon chaud louche par louche en remuant sans cesse jusqu'à absorption complète.",
+      "Faire sauter les champignons à part, puis les ajouter au riz avec le beurre restant et le parmesan."
+    ]
+  },
+  {
+    "id": "r-022",
+    "title": "Tarte au citron meringuée",
+    "category": "dessert",
+    "difficulty": "difficile",
+    "durationMin": 75,
+    "servings": 6,
+    "image": "tarte-citron-meringuee.jpg",
+    "ingredients": [
+      {
+        "name": "Pâte sablée",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Citrons",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Fécule de maïs",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Cuire le fond de tarte à blanc 18 minutes à 180 °C et le laisser refroidir.",
+      "Préparer la crème au citron en chauffant le jus, le zeste, la moitié du sucre, les jaunes et la fécule jusqu'à épaississement, puis incorporer le beurre hors du feu.",
+      "Monter les blancs en neige ferme en ajoutant le reste du sucre progressivement pour obtenir une meringue brillante.",
+      "Garnir le fond de tarte de crème, pocher la meringue et dorer brièvement sous le gril."
+    ]
+  },
+  {
+    "id": "r-023",
+    "title": "Omelette soufflée aux fines herbes",
+    "category": "plat",
+    "difficulty": "difficile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "omelette-soufflee.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Ciboulette",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Persil",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Séparer les blancs des jaunes et battre les jaunes avec la crème et les herbes ciselées.",
+      "Monter les blancs en neige ferme avec une pincée de sel sans les casser.",
+      "Incorporer délicatement les blancs aux jaunes, puis verser dans une poêle beurrée chaude à feu doux.",
+      "Cuire 4 minutes couvert jusqu'à texture gonflée, plier en deux et servir aussitôt."
+    ]
+  },
+  {
+    "id": "r-024",
+    "title": "Œufs brouillés crémeux sur toast",
+    "category": "petit-dejeuner",
+    "difficulty": "difficile",
+    "durationMin": 12,
+    "servings": 2,
+    "image": "oeufs-brouilles-toast.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Pain de campagne",
+        "quantity": 2,
+        "unit": "tranche"
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Ciboulette",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Casser les œufs dans une casserole froide avec le beurre et démarrer sur feu très doux.",
+      "Remuer sans arrêt à la spatule en retirant la casserole du feu par intervalles pour contrôler la cuisson.",
+      "Stopper la cuisson hors du feu avec la crème fraîche quand les œufs sont encore légèrement baveux.",
+      "Servir immédiatement sur les tranches de pain grillé et parsemer de ciboulette."
+    ]
+  },
+  {
+    "id": "r-025",
+    "title": "Salade grecque express",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "salade-grecque.jpg",
+    "ingredients": [
+      {
+        "name": "Tomates",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Feta",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Olives noires",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Huile d'olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Couper les tomates, le concombre et la feta en dés.",
+      "Ajouter les olives noires et arroser d'huile d'olive.",
+      "Assaisonner d'origan, mélanger délicatement et servir frais."
+    ]
+  },
+  {
+    "id": "r-026",
+    "title": "Mug cake au chocolat",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 5,
+    "servings": 1,
+    "image": "mug-cake-chocolat.jpg",
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Farine",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Faire fondre le chocolat et le beurre dans une tasse au micro-ondes 35 secondes.",
+      "Ajouter le sucre, l'œuf battu et la farine puis bien mélanger.",
+      "Cuire 50 secondes au micro-ondes et laisser tiédir une minute avant de déguster."
+    ]
+  },
+  {
+    "id": "r-027",
+    "title": "Smoothie banane et fraises",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 5,
+    "servings": 2,
+    "image": "smoothie-banane-fraises.jpg",
+    "ingredients": [
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Fraises",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Yaourt nature",
+        "quantity": 1,
+        "unit": "pot"
+      },
+      {
+        "name": "Lait",
+        "quantity": 15,
+        "unit": "cl"
+      }
+    ],
+    "steps": [
+      "Laver et équeuter les fraises, couper la banane en rondelles.",
+      "Mettre tous les ingrédients dans le blender.",
+      "Mixer jusqu'à obtenir une texture lisse et servir aussitôt."
+    ]
+  },
+  {
+    "id": "r-028",
+    "title": "Carpaccio de tomates et mozzarella",
+    "category": "entree",
+    "difficulty": "difficile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "carpaccio-tomates.jpg",
+    "ingredients": [
+      {
+        "name": "Tomates mûres",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Mozzarella",
+        "quantity": 125,
+        "unit": "g"
+      },
+      {
+        "name": "Basilic frais",
+        "quantity": 1,
+        "unit": "bouquet"
+      },
+      {
+        "name": "Huile d'olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Vinaigre balsamique",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Trancher les tomates et la mozzarella très finement à la mandoline ou au couteau bien aiguisé.",
+      "Réaliser une émulsion brillante en fouettant l'huile d'olive et le vinaigre balsamique.",
+      "Dresser en rosace régulière, napper de vinaigrette et décorer de basilic ciselé."
+    ]
   }
 ]
