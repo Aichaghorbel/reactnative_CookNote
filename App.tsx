@@ -1,5 +1,6 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { DialogHost } from '@/components/organisms/DialogHost';
 import { useHydration } from '@/hooks/useHydration';
 import { RootNavigator } from '@/navigation';
 import { selectIsAuthenticated, useAuthStore } from '@/store/useAuthStore';
@@ -9,7 +10,6 @@ function App() {
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const hydrated = useHydration();
 
-  // Rien à afficher tant que la session n'est pas relue (bootsplash : tâche 6).
   if (!hydrated) {
     return null;
   }
@@ -18,6 +18,7 @@ function App() {
     <SafeAreaProvider>
       <ThemeProvider>
         <RootNavigator isAuthenticated={isAuthenticated} />
+        <DialogHost />
       </ThemeProvider>
     </SafeAreaProvider>
   );

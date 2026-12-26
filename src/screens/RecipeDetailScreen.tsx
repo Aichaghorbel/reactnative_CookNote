@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
@@ -24,6 +24,8 @@ import {
   selectUserRecipeById,
   useRecipesStore,
 } from '@/store/useRecipesStore';
+import { useShoppingStore } from '@/store/useShoppingStore';
+import { showDialog } from '@/store/useDialogStore';
 import { useTheme } from '@/theme';
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from '@/types';
 import { formatQuantity, scaleIngredients } from '@/utils/scaleQuantity';
@@ -48,6 +50,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
   const rootNavigation = useNavigation();
   const { colors, radius, spacing } = useTheme();
   const userId = useAuthStore(s => s.sessionUserId);
+  const addRecipe = useShoppingStore(s => s.addRecipe);
 
   const { detail, loadRecipe, deleteUserRecipe } = useRecipesStore(
     useShallow(s => ({
@@ -128,7 +131,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
     if (!userId || !customRecipe) {
       return;
     }
-    Alert.alert(
+    showDialog(
       'Supprimer cette recette ?',
       `« ${customRecipe.title} » sera définitivement supprimée.`,
       [
@@ -147,17 +150,19 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
   };
 
   const handleAddToShopping = () => {
-    if (!recipe) {
+    if (!userId || !recipe) {
       return;
     }
-    const count = scaledIngredients.length;
-    Alert.alert(
+    addRecipe(userId, {
+      id: recipe.id,
+      title: recipe.title,
+      ingredients: scaledIngredients,
+    });
+    showDialog(
       'Liste de courses',
-      `${count} ingrédient${count > 1 ? 's' : ''} prêt${
-        count > 1 ? 's' : ''
-      } pour ${servings} personne${
+      `« ${recipe.title} » ajoutée pour ${servings} personne${
         servings > 1 ? 's' : ''
-      }. L’ajout direct sera branché dans la tâche Courses.`,
+      }.`,
     );
   };
 

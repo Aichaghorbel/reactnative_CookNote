@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Alert,
   FlatList,
   ListRenderItem,
   Pressable,
@@ -29,6 +28,7 @@ import {
   selectUserRecipes,
   useRecipesStore,
 } from '@/store/useRecipesStore';
+import { showDialog } from '@/store/useDialogStore';
 import { useTheme } from '@/theme';
 import type { Recipe } from '@/types';
 
@@ -104,7 +104,7 @@ export function MyRecipesScreen({
       if (!userId) {
         return;
       }
-      Alert.alert(
+      showDialog(
         'Supprimer cette recette ?',
         `« ${recipe.title} » sera définitivement supprimée.`,
         [
