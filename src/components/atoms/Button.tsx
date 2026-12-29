@@ -60,7 +60,14 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={palette.fg} />
       ) : (
-        <Text style={[styles.label, { color: palette.fg }]}>{title}</Text>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.82}
+          style={[styles.label, { color: palette.fg }]}
+        >
+          {title}
+        </Text>
       )}
     </Pressable>
   );
@@ -84,5 +91,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: '700',
+    textAlign: 'center',
   },
 });
