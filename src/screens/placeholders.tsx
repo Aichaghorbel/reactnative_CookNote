@@ -1,22 +1,11 @@
 import React from 'react';
-import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Text } from '@/components/atoms';
 import type {
-  AppTabsParamList,
   JournalStackParamList,
   RootStackParamList,
 } from '@/navigation/types';
 import { PlaceholderScreen } from './PlaceholderScreen';
-
-// Onglet Courses
-export function ShoppingScreen({
-  navigation,
-}: BottomTabScreenProps<AppTabsParamList, 'Shopping'>) {
-  return (
-    <PlaceholderScreen title="Courses" onBack={() => navigation.goBack()} />
-  );
-}
 
 // Onglet Carnet
 export function JournalScreen({

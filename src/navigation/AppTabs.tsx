@@ -10,10 +10,10 @@ import {
   JournalEntryDetailScreen,
   JournalNewEntryScreen,
   JournalScreen,
-  ShoppingScreen,
 } from '@/screens/placeholders';
 import { RecipeDetailScreen } from '@/screens/RecipeDetailScreen';
 import { RecipeFormScreen } from '@/screens/RecipeFormScreen';
+import { ShoppingScreen } from '@/screens/ShoppingScreen';
 import { useTheme } from '@/theme';
 import type {
   AppTabsParamList,
