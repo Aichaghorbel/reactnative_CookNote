@@ -12,7 +12,7 @@ import { Text } from './Text';
 type Props = {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -33,6 +33,7 @@ export function Button({
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
     secondary: { bg: colors.surface, fg: colors.primary, border: colors.primary },
     ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent' },
+    danger: { bg: colors.surface, fg: colors.danger, border: colors.danger },
   }[variant];
 
   return (
@@ -44,12 +45,14 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
+        variant === 'primary' ? styles.primaryShadow : styles.flat,
         {
           backgroundColor: palette.bg,
           borderColor: palette.border,
+          borderWidth: variant === 'secondary' || variant === 'danger' ? 1.5 : 0,
           borderRadius: radius.md,
-          paddingHorizontal: spacing.md,
-          opacity: isDisabled ? 0.5 : pressed ? 0.8 : 1,
+          paddingHorizontal: variant === 'ghost' ? spacing.sm : spacing.md,
+          opacity: isDisabled ? 0.5 : pressed ? 0.85 : 1,
         },
         style,
       ]}
@@ -65,12 +68,21 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 44,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
+  },
+  primaryShadow: {
+    elevation: 2,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+  },
+  flat: {
+    elevation: 0,
   },
   label: {
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });

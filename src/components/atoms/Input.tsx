@@ -39,7 +39,7 @@ export function Input({ error, style, ...rest }: Props) {
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 48,
-    borderWidth: 1,
+    minHeight: 50,
+    borderWidth: 1.5,
   },
 });

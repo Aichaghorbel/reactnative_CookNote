@@ -13,23 +13,34 @@ import { useTheme } from '@/theme';
 type Props = {
   children: ReactNode;
   header?: ReactNode;
+  footer?: ReactNode;
   scrollable?: boolean;
   safeBottom?: boolean;
+  noPadding?: boolean;
 };
 
-export function AppLayout({ children, header, scrollable = false, safeBottom = false }: Props) {
+export function AppLayout({
+  children,
+  header,
+  footer,
+  scrollable = false,
+  safeBottom = false,
+  noPadding = false,
+}: Props) {
   const { colors, mode, spacing } = useTheme();
   const insets = useSafeAreaInsets();
+  const contentSpacing = noPadding ? undefined : { padding: spacing.md, gap: spacing.md };
 
   const content = scrollable ? (
     <ScrollView
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={[styles.scrollContent, { padding: spacing.md, gap: spacing.md }]}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={[styles.scrollContent, contentSpacing]}
     >
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.flex, { padding: spacing.md, gap: spacing.md }]}>{children}</View>
+    <View style={[styles.flex, contentSpacing]}>{children}</View>
   );
 
   return (
@@ -52,6 +63,7 @@ export function AppLayout({ children, header, scrollable = false, safeBottom = f
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         {content}
+        {footer}
       </KeyboardAvoidingView>
     </View>
   );

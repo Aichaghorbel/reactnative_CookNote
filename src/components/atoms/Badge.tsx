@@ -12,7 +12,7 @@ export function Badge({ label, tone = 'neutral' }: Props) {
   const { colors, spacing, radius } = useTheme();
 
   const palette = {
-    neutral: { bg: colors.surfaceAlt, fg: colors.text },
+    neutral: { bg: colors.surfaceAlt, fg: colors.primary },
     success: { bg: colors.success, fg: colors.onSuccess },
     warning: { bg: colors.warning, fg: colors.onWarning },
   }[tone];
@@ -24,8 +24,8 @@ export function Badge({ label, tone = 'neutral' }: Props) {
         {
           backgroundColor: palette.bg,
           borderRadius: radius.sm,
-          paddingHorizontal: spacing.sm,
-          paddingVertical: spacing.xs / 2,
+          paddingHorizontal: spacing.sm + 2,
+          paddingVertical: spacing.xs,
         },
       ]}
     >

@@ -5,32 +5,9 @@ import { Text } from '@/components/atoms';
 import type {
   AppTabsParamList,
   JournalStackParamList,
-  MyRecipesStackParamList,
   RootStackParamList,
 } from '@/navigation/types';
 import { PlaceholderScreen } from './PlaceholderScreen';
-
-// Onglet Mes recettes
-export function MyRecipesScreen({
-  navigation,
-}: NativeStackScreenProps<MyRecipesStackParamList, 'MyRecipesList'>) {
-  return (
-    <PlaceholderScreen
-      title="Mes recettes"
-      onBack={() => navigation.goBack()}
-    />
-  );
-}
-
-export function RecipeFormScreen({
-  navigation,
-  route,
-}: NativeStackScreenProps<MyRecipesStackParamList, 'RecipeForm'>) {
-  const title = route.params?.recipeId
-    ? 'Modifier la recette'
-    : 'Nouvelle recette';
-  return <PlaceholderScreen title={title} onBack={() => navigation.goBack()} />;
-}
 
 // Onglet Courses
 export function ShoppingScreen({
