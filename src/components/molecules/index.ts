@@ -5,3 +5,7 @@ export * from './PasswordInput';
 export * from './FormField';
 export * from './SegmentedControl';
 export * from './StatusView';
+export * from './ShoppingRow';
+export * from './PhotoPicker';
+export * from './JournalEntryCard';
+export * from './RecipeQrModal';
