@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
 import { Badge, Button, Chip, Input, Text } from '@/components/atoms';
 import {
   FormField,
+  PhotoPicker,
   SegmentedControl,
   type SegmentOption,
 } from '@/components/molecules';
 import { CATEGORY_EMOJIS, Header } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type { MyRecipesStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import {
@@ -19,9 +21,7 @@ import {
 import { useTheme } from '@/theme';
 import {
   CATEGORIES,
-  CATEGORY_LABELS,
   DIFFICULTIES,
-  DIFFICULTY_LABELS,
   type Category,
   type Difficulty,
   type RecipeFormValues,
@@ -45,12 +45,6 @@ type StepDraft = {
 };
 
 const QUICK_UNITS = ['g', 'ml', 'boîte', 'c. à s.', 'pièce'] as const;
-
-const DIFFICULTY_OPTIONS: readonly SegmentOption<Difficulty>[] =
-  DIFFICULTIES.map(value => ({
-    value,
-    label: DIFFICULTY_LABELS[value],
-  }));
 
 let draftCounter = 0;
 const nextDraftId = (prefix: string): string => {
@@ -114,7 +108,16 @@ export function RecipeFormScreen({
 }: NativeStackScreenProps<MyRecipesStackParamList, 'RecipeForm'>) {
   const recipeId = route.params?.recipeId;
   const { colors, radius, spacing } = useTheme();
+  const { t } = useTranslation();
   const userId = useAuthStore(s => s.sessionUserId);
+  const difficultyOptions = useMemo<readonly SegmentOption<Difficulty>[]>(
+    () =>
+      DIFFICULTIES.map(value => ({
+        value,
+        label: t.difficulties[value],
+      })),
+    [t.difficulties],
+  );
   const existing = useRecipesStore(selectUserRecipeById(userId, recipeId));
   const { addUserRecipe, updateUserRecipe } = useRecipesStore(
     useShallow(s => ({
@@ -136,6 +139,7 @@ export function RecipeFormScreen({
     existing ? String(existing.durationMin) : '20',
   );
   const [servings, setServings] = useState<number>(existing?.servings ?? 2);
+  const [image, setImage] = useState<string>(existing?.image ?? '');
   const [ingredients, setIngredients] = useState<IngredientDraft[]>(() =>
     existing && existing.ingredients.length > 0
       ? existing.ingredients.map(i => ({
@@ -210,7 +214,7 @@ export function RecipeFormScreen({
       difficulty,
       durationMin: parsePositiveNumber(durationText),
       servings,
-      image: existing?.image ?? '',
+      image,
       ingredients: ingredients.map(row => ({
         name: row.name,
         quantity: parsePositiveNumber(row.quantity),
@@ -269,7 +273,7 @@ export function RecipeFormScreen({
         variant="caption"
         style={[styles.miniAddText, { color: colors.primary }]}
       >
-        + Ajouter
+        {t.addShort}
       </Text>
     </Pressable>
   );
@@ -289,14 +293,12 @@ export function RecipeFormScreen({
     >
       <View style={styles.summaryRow}>
         <Text variant="caption" muted>
-          {`${validIngredientCount} ingrédient${
-            validIngredientCount > 1 ? 's' : ''
-          } · ${validStepCount} étape${validStepCount > 1 ? 's' : ''}`}
+          {t.formSummary(validIngredientCount, validStepCount)}
         </Text>
-        <Badge label={`${servings} pers.`} tone="neutral" />
+        <Badge label={t.servingsShort(servings)} tone="neutral" />
       </View>
       <Button
-        title={isEditing ? 'Enregistrer les modifications' : 'Créer la recette'}
+        title={isEditing ? t.saveChangesBtn : t.createRecipeBtn}
         onPress={handleSubmit}
       />
     </View>
@@ -306,7 +308,7 @@ export function RecipeFormScreen({
     <AppLayout
       header={
         <Header
-          title={isEditing ? 'Modifier la recette' : 'Nouvelle recette'}
+          title={isEditing ? t.editRecipe : t.newRecipe}
           onBack={() => navigation.goBack()}
         />
       }
@@ -314,14 +316,20 @@ export function RecipeFormScreen({
       scrollable
     >
       <View style={cardStyle}>
-        <SectionTitle number="1" title="Essentiel" />
+        <SectionTitle number="1" title={t.sectionEssential} />
 
         <FormField
-          label="Titre de la recette"
-          placeholder="Ex. Pâtes au pesto maison"
+          label={t.recipeTitleLabel}
+          placeholder={t.recipeTitlePlaceholder}
           value={title}
           onChangeText={setTitle}
           error={errors.title}
+        />
+
+        <PhotoPicker
+          label={t.optionalPhoto}
+          photoUri={image}
+          onChange={setImage}
         />
 
         <View style={{ gap: spacing.xs + 2 }}>
@@ -329,13 +337,13 @@ export function RecipeFormScreen({
             variant="caption"
             style={[styles.label, { color: colors.textMuted }]}
           >
-            Catégorie
+            {t.categoryLabel}
           </Text>
           <View style={[styles.chipWrap, { gap: spacing.sm }]}>
             {CATEGORIES.map(item => (
               <Chip
                 key={item}
-                label={`${CATEGORY_EMOJIS[item]} ${CATEGORY_LABELS[item]}`}
+                label={`${CATEGORY_EMOJIS[item]} ${t.categories[item]}`}
                 selected={category === item}
                 onPress={() => setCategory(item)}
               />
@@ -345,17 +353,17 @@ export function RecipeFormScreen({
       </View>
 
       <View style={cardStyle}>
-        <SectionTitle number="2" title="Paramètres" />
+        <SectionTitle number="2" title={t.sectionParams} />
 
         <View style={{ gap: spacing.xs + 2 }}>
           <Text
             variant="caption"
             style={[styles.label, { color: colors.textMuted }]}
           >
-            Difficulté
+            {t.difficultyLabel}
           </Text>
           <SegmentedControl
-            options={DIFFICULTY_OPTIONS}
+            options={difficultyOptions}
             value={difficulty}
             onChange={setDifficulty}
           />
@@ -364,7 +372,7 @@ export function RecipeFormScreen({
         <View style={[styles.twoCol, { gap: spacing.md }]}>
           <View style={styles.flex}>
             <FormField
-              label="Durée (min)"
+              label={t.durationMinLabel}
               placeholder="20"
               keyboardType="numeric"
               value={durationText}
@@ -377,7 +385,7 @@ export function RecipeFormScreen({
               variant="caption"
               style={[styles.label, { color: colors.textMuted }]}
             >
-              Personnes (1–8)
+              {t.servingsLabel}
             </Text>
             <View
               style={[
@@ -442,8 +450,8 @@ export function RecipeFormScreen({
       <View style={cardStyle}>
         <SectionTitle
           number="3"
-          title={`Ingrédients (${ingredients.length})`}
-          right={miniAddButton('Ajouter un ingrédient', () =>
+          title={t.ingredientsCount(ingredients.length)}
+          right={miniAddButton(t.addIngredient, () =>
             setIngredients(current => [...current, emptyIngredient()]),
           )}
         />
@@ -482,7 +490,7 @@ export function RecipeFormScreen({
                     </Text>
                   </View>
                   <Text variant="caption" muted style={styles.itemLabel}>
-                    Ingrédient
+                    {t.ingredientWord}
                   </Text>
                 </View>
                 {ingredients.length > 1 ? (
@@ -509,8 +517,8 @@ export function RecipeFormScreen({
               </View>
 
               <Input
-                placeholder="Nom (ex. Pâtes, Tomates)"
-                accessibilityLabel={`Nom de l'ingrédient ${index + 1}`}
+                placeholder={t.ingredientNamePlaceholder}
+                accessibilityLabel={`${t.ingredientWord} ${index + 1}`}
                 value={row.name}
                 onChangeText={text => updateIngredient(row.id, 'name', text)}
               />
@@ -518,8 +526,8 @@ export function RecipeFormScreen({
               <View style={[styles.twoCol, { gap: spacing.sm }]}>
                 <View style={styles.qtyCol}>
                   <Input
-                    placeholder="Qté"
-                    accessibilityLabel={`Quantité de l'ingrédient ${index + 1}`}
+                    placeholder={t.qtyPlaceholder}
+                    accessibilityLabel={`${t.qtyPlaceholder} ${index + 1}`}
                     keyboardType="decimal-pad"
                     value={row.quantity}
                     onChangeText={text =>
@@ -529,8 +537,8 @@ export function RecipeFormScreen({
                 </View>
                 <View style={styles.flex}>
                   <Input
-                    placeholder="Unité"
-                    accessibilityLabel={`Unité de l'ingrédient ${index + 1}`}
+                    placeholder={t.unitPlaceholder}
+                    accessibilityLabel={`${t.unitPlaceholder} ${index + 1}`}
                     value={row.unit}
                     onChangeText={text =>
                       updateIngredient(row.id, 'unit', text)
@@ -584,7 +592,7 @@ export function RecipeFormScreen({
 
         <Button
           variant="secondary"
-          title="+ Ajouter un ingrédient"
+          title={t.addIngredient}
           onPress={() =>
             setIngredients(current => [...current, emptyIngredient()])
           }
@@ -594,8 +602,8 @@ export function RecipeFormScreen({
       <View style={cardStyle}>
         <SectionTitle
           number="4"
-          title={`Étapes (${steps.length})`}
-          right={miniAddButton('Ajouter une étape', () =>
+          title={t.stepsCount(steps.length)}
+          right={miniAddButton(t.addStep, () =>
             setSteps(current => [...current, emptyStep()]),
           )}
         />
@@ -651,7 +659,7 @@ export function RecipeFormScreen({
                 >
                   <View style={styles.itemHeader}>
                     <Text variant="caption" muted style={styles.itemLabel}>
-                      {`Étape ${index + 1}`}
+                      {t.stepTitle(index + 1)}
                     </Text>
                     <View style={[styles.stepActions, { gap: spacing.xs }]}>
                       {steps.length > 1 ? (
@@ -723,8 +731,8 @@ export function RecipeFormScreen({
                     </View>
                   </View>
                   <Input
-                    placeholder={`Décrivez l'étape ${index + 1}…`}
-                    accessibilityLabel={`Étape ${index + 1}`}
+                    placeholder={t.describeStepPlaceholder(index + 1)}
+                    accessibilityLabel={t.stepTitle(index + 1)}
                     multiline
                     value={row.text}
                     onChangeText={text => updateStep(row.id, text)}
@@ -744,7 +752,7 @@ export function RecipeFormScreen({
 
         <Button
           variant="secondary"
-          title="+ Ajouter une étape"
+          title={t.addStep}
           onPress={() => setSteps(current => [...current, emptyStep()])}
         />
       </View>
