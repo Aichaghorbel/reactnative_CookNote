@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Spinner, Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
 
 type Props =
@@ -10,9 +11,10 @@ type Props =
 
 export function StatusView(props: Props) {
   const { colors, spacing } = useTheme();
+  const { t } = useTranslation();
 
   if (props.kind === 'loading') {
-    return <Spinner label={props.message ?? 'Chargement des recettes…'} />;
+    return <Spinner label={props.message ?? t.loading} />;
   }
 
   if (props.kind === 'empty') {
@@ -26,7 +28,7 @@ export function StatusView(props: Props) {
   return (
     <View style={[styles.box, { gap: spacing.sm, padding: spacing.md }]}>
       <Text style={[styles.errorText, { color: colors.danger }]}>{props.message}</Text>
-      <Button variant="secondary" title="Réessayer" onPress={props.onRetry} />
+      <Button variant="secondary" title={t.retry} onPress={props.onRetry} />
     </View>
   );
 }

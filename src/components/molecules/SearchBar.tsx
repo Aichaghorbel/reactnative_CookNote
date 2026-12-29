@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Input, Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
 
 type Props = {
@@ -9,12 +10,9 @@ type Props = {
   placeholder?: string;
 };
 
-export function SearchBar({
-  value,
-  onChangeText,
-  placeholder = 'Rechercher une recette ou ingrédient…',
-}: Props) {
+export function SearchBar({ value, onChangeText, placeholder }: Props) {
   const { colors, radius, spacing } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.row}>
@@ -30,10 +28,10 @@ export function SearchBar({
         <Input
           value={value}
           onChangeText={onChangeText}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t.searchPlaceholder}
           returnKeyType="search"
           autoCorrect={false}
-          accessibilityLabel="Champ de recherche"
+          accessibilityLabel={t.searchFieldLabel}
           style={[
             styles.inputBase,
             {
@@ -46,7 +44,7 @@ export function SearchBar({
         {value.length > 0 ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Effacer la recherche"
+            accessibilityLabel={t.clearSearchLabel}
             hitSlop={8}
             onPress={() => onChangeText('')}
             style={({ pressed }) => [

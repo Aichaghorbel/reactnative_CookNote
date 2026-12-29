@@ -1,8 +1,9 @@
 import React, { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Badge, Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
-import { DIFFICULTY_LABELS, type Category, type Recipe } from '@/types';
+import type { Category, Recipe } from '@/types';
 
 const CARD_EMOJIS: Record<Category, string> = {
   entree: '🥗',
@@ -28,6 +29,7 @@ export function RecipeCard({
   isCustom = false,
 }: Props) {
   const { colors, spacing, radius } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <Pressable
@@ -60,8 +62,8 @@ export function RecipeCard({
             {recipe.title}
           </Text>
           <View style={[styles.metaRow, { gap: spacing.sm }]}>
-            <Badge label={DIFFICULTY_LABELS[recipe.difficulty]} tone="neutral" />
-            {isCustom ? <Badge label="Perso" tone="warning" /> : null}
+            <Badge label={t.difficulties[recipe.difficulty]} tone="neutral" />
+            {isCustom ? <Badge label={t.customBadge} tone="warning" /> : null}
             <Text variant="caption" muted>
               {`⏱ ${recipe.durationMin} min · ${recipe.servings} p.`}
             </Text>
