@@ -1,8 +1,9 @@
 import React, { ReactElement } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
-import { CATEGORIES, CATEGORY_LABELS, type Category } from '@/types';
+import { CATEGORIES, type Category } from '@/types';
 
 const CATEGORY_ITEMS: Category[] = [...CATEGORIES];
 
@@ -21,6 +22,7 @@ type Props = {
 
 export function CategoryGrid({ onPressCategory, ListHeaderComponent }: Props) {
   const { colors, spacing, radius } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <FlatList
@@ -39,7 +41,7 @@ export function CategoryGrid({ onPressCategory, ListHeaderComponent }: Props) {
         return (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Catégorie ${CATEGORY_LABELS[item]}`}
+            accessibilityLabel={t.categories[item]}
             onPress={() => onPressCategory(item)}
             style={({ pressed }) => [
               styles.tile,
@@ -71,7 +73,7 @@ export function CategoryGrid({ onPressCategory, ListHeaderComponent }: Props) {
                   minimumFontScale={0.85}
                   style={[styles.label, styles.labelRow]}
                 >
-                  {CATEGORY_LABELS[item]}
+                  {t.categories[item]}
                 </Text>
                 <Text style={[styles.chevron, { color: colors.primary }]}>
                   ›
@@ -102,7 +104,7 @@ export function CategoryGrid({ onPressCategory, ListHeaderComponent }: Props) {
                   minimumFontScale={0.85}
                   style={[styles.label, styles.labelSquare]}
                 >
-                  {CATEGORY_LABELS[item]}
+                  {t.categories[item]}
                 </Text>
               </>
             )}

@@ -1,16 +1,35 @@
 import React, { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useShallow } from 'zustand/react/shallow';
 import { Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
+import { selectCurrentUser, useAuthStore } from '@/store/useAuthStore';
+import { useDrawerStore } from '@/store/useDrawerStore';
 import { useTheme } from '@/theme';
+
+const getInitial = (name: string | undefined): string => {
+  const trimmed = name?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed.charAt(0).toUpperCase() : '👤';
+};
 
 type Props = {
   title: string;
   onBack?: () => void;
   right?: ReactNode;
+  showProfileButton?: boolean;
 };
 
-export function Header({ title, onBack, right }: Props) {
+export function Header({
+  title,
+  onBack,
+  right,
+  showProfileButton = true,
+}: Props) {
   const { colors, spacing, radius } = useTheme();
+  const { t } = useTranslation();
+  const currentUser = useAuthStore(useShallow(selectCurrentUser));
+  const openDrawer = useDrawerStore(s => s.openDrawer);
+  const canShowAvatar = !onBack && showProfileButton && currentUser !== null;
 
   return (
     <View
@@ -28,7 +47,7 @@ export function Header({ title, onBack, right }: Props) {
         {onBack ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={t.back}
             hitSlop={8}
             onPress={onBack}
             style={({ pressed }) => [
@@ -41,6 +60,25 @@ export function Header({ title, onBack, right }: Props) {
             ]}
           >
             <Text style={[styles.backIcon, { color: colors.primary }]}>‹</Text>
+          </Pressable>
+        ) : canShowAvatar ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t.profile}
+            hitSlop={8}
+            onPress={openDrawer}
+            style={({ pressed }) => [
+              styles.avatarButton,
+              {
+                backgroundColor: colors.surfaceAlt,
+                borderColor: colors.primary,
+                opacity: pressed ? 0.75 : 1,
+              },
+            ]}
+          >
+            <Text style={[styles.avatarInitial, { color: colors.primary }]}>
+              {getInitial(currentUser?.name)}
+            </Text>
           </Pressable>
         ) : null}
       </View>
@@ -82,6 +120,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 30,
     marginTop: -2,
+  },
+  avatarButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarInitial: {
+    fontSize: 16,
+    fontWeight: '800',
   },
   title: {
     flex: 1,
