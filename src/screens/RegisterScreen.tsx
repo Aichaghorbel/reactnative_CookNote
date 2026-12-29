@@ -6,6 +6,7 @@ import { Button, Text } from '@/components/atoms';
 import { FormField, PasswordInput } from '@/components/molecules';
 import { Header } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type { AuthStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTheme } from '@/theme';
@@ -33,6 +34,7 @@ export function RegisterScreen({
   navigation,
 }: NativeStackScreenProps<AuthStackParamList, 'Register'>) {
   const { colors, radius, spacing } = useTheme();
+  const { t } = useTranslation();
   const [values, setValues] = useState<Values>(INITIAL);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const { status, error, register, resetStatus } = useAuthStore(
@@ -65,16 +67,16 @@ export function RegisterScreen({
 
   return (
     <AppLayout
-      header={<Header title="Inscription" onBack={() => navigation.goBack()} />}
+      header={<Header title={t.registerTitle} onBack={() => navigation.goBack()} />}
       scrollable
       safeBottom
     >
       <View style={{ gap: spacing.xs }}>
         <Text variant="title" style={{ color: colors.primary }}>
-          Bienvenue !
+          {t.welcomeTitle}
         </Text>
         <Text variant="body" muted>
-          Créez votre compte local. Vos données restent enregistrées sur votre téléphone.
+          {t.registerSubtitle}
         </Text>
       </View>
 
@@ -91,13 +93,13 @@ export function RegisterScreen({
         ]}
       >
         <FormField
-          label="Nom"
-          placeholder="Votre prénom"
+          label={t.nameLabel}
+          placeholder={t.namePlaceholder}
           autoCapitalize="words"
           {...field('name')}
         />
         <FormField
-          label="Email"
+          label={t.emailLabel}
           placeholder="etudiant@exemple.com"
           keyboardType="email-address"
           autoCapitalize="none"
@@ -106,22 +108,22 @@ export function RegisterScreen({
         />
         <View style={{ gap: spacing.xs }}>
           <Text variant="caption" style={[styles.label, { color: colors.textMuted }]}>
-            Mot de passe
+            {t.passwordLabel}
           </Text>
           <PasswordInput
-            placeholder="8 caractères minimum"
-            accessibilityLabel="Mot de passe"
+            placeholder={t.passwordMinHint}
+            accessibilityLabel={t.passwordLabel}
             autoCapitalize="none"
             {...field('password')}
           />
         </View>
         <View style={{ gap: spacing.xs }}>
           <Text variant="caption" style={[styles.label, { color: colors.textMuted }]}>
-            Confirmation
+            {t.confirmationLabel}
           </Text>
           <PasswordInput
-            placeholder="Confirmer le mot de passe"
-            accessibilityLabel="Confirmer le mot de passe"
+            placeholder={t.confirmPasswordPlaceholder}
+            accessibilityLabel={t.confirmPasswordPlaceholder}
             autoCapitalize="none"
             onSubmitEditing={submit}
             {...field('confirmation')}
@@ -132,7 +134,7 @@ export function RegisterScreen({
             {error}
           </Text>
         ) : null}
-        <Button title="S'inscrire" onPress={submit} loading={status === 'loading'} />
+        <Button title={t.signUp} onPress={submit} loading={status === 'loading'} />
       </View>
     </AppLayout>
   );

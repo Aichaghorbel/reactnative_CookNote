@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
+import { useJournalStore } from '@/store/useJournalStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
+import { useSettingsStore } from '@/store/useSettingsStore';
 import { useShoppingStore } from '@/store/useShoppingStore';
 
-// Tous les stores persistés : en ajouter un ici suffit (ex. le carnet).
+// Tous les stores persistés dans MMKV.
 const persisted = [
   useAuthStore.persist,
   useFavoritesStore.persist,
   useRecipesStore.persist,
   useShoppingStore.persist,
+  useJournalStore.persist,
+  useSettingsStore.persist,
 ];
 
 const allHydrated = (): boolean => persisted.every(p => p.hasHydrated());

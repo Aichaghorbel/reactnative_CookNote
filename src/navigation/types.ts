@@ -20,8 +20,9 @@ export type MyRecipesStackParamList = {
 
 export type JournalStackParamList = {
   JournalList: undefined;
-  JournalNewEntry: undefined;
+  JournalNewEntry: { recipeId?: string } | undefined;
   JournalEntryDetail: { entryId: string };
+  RecipeDetail: { recipeId: string };
 };
 
 export type AppTabsParamList = {
@@ -35,7 +36,7 @@ export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthStackParamList>;
   Tabs: NavigatorScreenParams<AppTabsParamList>;
   Profile: undefined;
-  Scan: undefined;
+  Scan: { returnTo?: 'journal' | 'detail' } | undefined;
 };
 
 declare global {

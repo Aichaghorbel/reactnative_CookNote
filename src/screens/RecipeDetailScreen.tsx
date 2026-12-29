@@ -5,14 +5,17 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
 import { Badge, Button, Text } from '@/components/atoms';
 import {
+  RecipeQrModal,
   SegmentedControl,
   StatusView,
   type SegmentOption,
 } from '@/components/molecules';
 import { CATEGORY_EMOJIS, Header } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type {
   DiscoverStackParamList,
+  JournalStackParamList,
   MyRecipesStackParamList,
 } from '@/navigation/types';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -43,12 +46,14 @@ const isImageUri = (value: string): boolean =>
 
 type Props =
   | NativeStackScreenProps<DiscoverStackParamList, 'RecipeDetail'>
-  | NativeStackScreenProps<MyRecipesStackParamList, 'RecipeDetail'>;
+  | NativeStackScreenProps<MyRecipesStackParamList, 'RecipeDetail'>
+  | NativeStackScreenProps<JournalStackParamList, 'RecipeDetail'>;
 
 export function RecipeDetailScreen({ navigation, route }: Props) {
   const { recipeId } = route.params;
   const rootNavigation = useNavigation();
   const { colors, radius, spacing } = useTheme();
+  const { t } = useTranslation();
   const userId = useAuthStore(s => s.sessionUserId);
   const addRecipe = useShoppingStore(s => s.addRecipe);
 
@@ -73,6 +78,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
 
   const [servings, setServings] = useState<number>(2);
   const [activeTab, setActiveTab] = useState<DetailTab>('ingredients');
+  const [qrVisible, setQrVisible] = useState(false);
 
   useEffect(() => {
     loadRecipe(recipeId, userId);
@@ -159,10 +165,8 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
       ingredients: scaledIngredients,
     });
     showDialog(
-      'Liste de courses',
-      `« ${recipe.title} » ajoutée pour ${servings} personne${
-        servings > 1 ? 's' : ''
-      }.`,
+      t.addedToShoppingTitle,
+      t.addedToShoppingMsg(recipe.title, servings),
     );
   };
 
@@ -170,7 +174,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
     return (
       <AppLayout
         header={
-          <Header title="Détail recette" onBack={() => navigation.goBack()} />
+          <Header title={t.recipeDetail} onBack={() => navigation.goBack()} />
         }
       >
         {detail.key !== recipeId || detail.status === 'loading' ? (
@@ -178,7 +182,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
         ) : (
           <StatusView
             kind="error"
-            message={detail.error ?? 'Impossible de charger la recette.'}
+            message={detail.error ?? t.loadRecipesError}
             onRetry={() => loadRecipe(recipeId, userId)}
           />
         )}
@@ -211,8 +215,24 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
         />
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={t.shareQrLabel}
+          onPress={() => setQrVisible(true)}
+          style={({ pressed }) => [
+            styles.favButton,
+            {
+              borderColor: colors.border,
+              backgroundColor: colors.background,
+              borderRadius: radius.md,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <Text style={[styles.qrLabel, { color: colors.text }]}>QR</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
           accessibilityLabel={
-            isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'
+            isFavorite ? t.removeFromFavorites : t.addToFavorites
           }
           accessibilityState={{ selected: isFavorite }}
           onPress={handleToggleFavorite}
@@ -299,7 +319,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
         <View style={[styles.heroTopBar, { paddingHorizontal: spacing.md }]}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Retour"
+            accessibilityLabel={t.back}
             hitSlop={10}
             onPress={() => navigation.goBack()}
             style={({ pressed }) => [
@@ -455,7 +475,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
               >
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Retirer une personne"
+                  accessibilityLabel={t.removePersonLabel}
                   disabled={servings <= MIN_SERVINGS}
                   onPress={() =>
                     setServings(current => Math.max(MIN_SERVINGS, current - 1))
@@ -477,7 +497,7 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
                 </Text>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Ajouter une personne"
+                  accessibilityLabel={t.addPersonLabel}
                   disabled={servings >= MAX_SERVINGS}
                   onPress={() =>
                     setServings(current => Math.min(MAX_SERVINGS, current + 1))
@@ -629,6 +649,12 @@ export function RecipeDetailScreen({ navigation, route }: Props) {
           </View>
         )}
       </View>
+
+      <RecipeQrModal
+        visible={qrVisible}
+        recipe={recipe}
+        onClose={() => setQrVisible(false)}
+      />
     </AppLayout>
   );
 }
@@ -902,5 +928,10 @@ const styles = StyleSheet.create({
   favIcon: {
     fontSize: 22,
     lineHeight: 24,
+  },
+  qrLabel: {
+    fontSize: 13,
+    fontWeight: '800',
+    letterSpacing: 0.5,
   },
 });

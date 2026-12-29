@@ -3,14 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from '@/i18n';
 import { CategoryScreen } from '@/screens/CategoryScreen';
 import { DiscoverScreen } from '@/screens/DiscoverScreen';
+import { JournalEntryDetailScreen } from '@/screens/JournalEntryDetailScreen';
+import { JournalNewEntryScreen } from '@/screens/JournalNewEntryScreen';
+import { JournalScreen } from '@/screens/JournalScreen';
 import { MyRecipesScreen } from '@/screens/MyRecipesScreen';
-import {
-  JournalEntryDetailScreen,
-  JournalNewEntryScreen,
-  JournalScreen,
-} from '@/screens/placeholders';
 import { RecipeDetailScreen } from '@/screens/RecipeDetailScreen';
 import { RecipeFormScreen } from '@/screens/RecipeFormScreen';
 import { ShoppingScreen } from '@/screens/ShoppingScreen';
@@ -29,7 +28,10 @@ const Tab = createBottomTabNavigator<AppTabsParamList>();
 
 function DiscoverNavigator() {
   return (
-    <DiscoverStack.Navigator screenOptions={{ headerShown: false }}>
+    <DiscoverStack.Navigator
+      initialRouteName="DiscoverList"
+      screenOptions={{ headerShown: false }}
+    >
       <DiscoverStack.Screen name="DiscoverList" component={DiscoverScreen} />
       <DiscoverStack.Screen name="Category" component={CategoryScreen} />
       <DiscoverStack.Screen
@@ -42,7 +44,10 @@ function DiscoverNavigator() {
 
 function MyRecipesNavigator() {
   return (
-    <MyRecipesStack.Navigator screenOptions={{ headerShown: false }}>
+    <MyRecipesStack.Navigator
+      initialRouteName="MyRecipesList"
+      screenOptions={{ headerShown: false }}
+    >
       <MyRecipesStack.Screen name="MyRecipesList" component={MyRecipesScreen} />
       <MyRecipesStack.Screen name="RecipeForm" component={RecipeFormScreen} />
       <MyRecipesStack.Screen
@@ -55,7 +60,10 @@ function MyRecipesNavigator() {
 
 function JournalNavigator() {
   return (
-    <JournalStack.Navigator screenOptions={{ headerShown: false }}>
+    <JournalStack.Navigator
+      initialRouteName="JournalList"
+      screenOptions={{ headerShown: false }}
+    >
       <JournalStack.Screen name="JournalList" component={JournalScreen} />
       <JournalStack.Screen
         name="JournalNewEntry"
@@ -64,6 +72,10 @@ function JournalNavigator() {
       <JournalStack.Screen
         name="JournalEntryDetail"
         component={JournalEntryDetailScreen}
+      />
+      <JournalStack.Screen
+        name="RecipeDetail"
+        component={RecipeDetailScreen}
       />
     </JournalStack.Navigator>
   );
@@ -109,6 +121,7 @@ const tabIcon =
 
 export function AppTabs() {
   const { colors } = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const bottomPadding = Math.max(insets.bottom, 8);
 
@@ -139,7 +152,7 @@ export function AppTabs() {
         name="Discover"
         component={DiscoverNavigator}
         options={{
-          title: 'Découvrir',
+          title: t.discover,
           tabBarIcon: tabIcon('🔍', colors.surfaceAlt),
         }}
       />
@@ -147,7 +160,7 @@ export function AppTabs() {
         name="MyRecipes"
         component={MyRecipesNavigator}
         options={{
-          title: 'Mes recettes',
+          title: t.myRecipes,
           tabBarIcon: tabIcon('📖', colors.surfaceAlt),
         }}
       />
@@ -155,7 +168,7 @@ export function AppTabs() {
         name="Shopping"
         component={ShoppingScreen}
         options={{
-          title: 'Courses',
+          title: t.shopping,
           tabBarIcon: tabIcon('🛒', colors.surfaceAlt),
         }}
       />
@@ -163,7 +176,7 @@ export function AppTabs() {
         name="Journal"
         component={JournalNavigator}
         options={{
-          title: 'Carnet',
+          title: t.journal,
           tabBarIcon: tabIcon('📷', colors.surfaceAlt),
         }}
       />

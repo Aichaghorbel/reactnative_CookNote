@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
 import { Badge, Button, Text } from '@/components/atoms';
@@ -16,6 +16,7 @@ import {
 } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
 import { useDebounce } from '@/hooks/useDebounce';
+import { useTranslation } from '@/i18n';
 import type { DiscoverStackParamList } from '@/navigation/types';
 import { selectCurrentUser, useAuthStore } from '@/store/useAuthStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
@@ -30,11 +31,6 @@ import {
 
 const SEARCH_DELAY_MS = 400;
 
-const getInitial = (name: string | undefined): string => {
-  const trimmed = name?.trim();
-  return trimmed && trimmed.length > 0 ? trimmed.charAt(0).toUpperCase() : '👤';
-};
-
 const getFirstName = (name: string | undefined): string => {
   const trimmed = name?.trim();
   if (!trimmed) {
@@ -46,7 +42,7 @@ const getFirstName = (name: string | undefined): string => {
 export function DiscoverScreen({
   navigation,
 }: NativeStackScreenProps<DiscoverStackParamList, 'DiscoverList'>) {
-  const rootNavigation = useNavigation();
+  const { t } = useTranslation();
   const { colors, radius, spacing } = useTheme();
   const currentUser = useAuthStore(useShallow(selectCurrentUser));
   const [query, setQuery] = useState('');
@@ -124,13 +120,13 @@ export function DiscoverScreen({
   const renderResults = () => {
     const isWaiting = query.trim() !== debouncedQuery;
     if (isWaiting || search.status === 'loading' || search.status === 'idle') {
-      return <StatusView kind="loading" message="Recherche des recettes…" />;
+      return <StatusView kind="loading" message={t.searching} />;
     }
     if (search.status === 'error') {
       return (
         <StatusView
           kind="error"
-          message={search.error ?? 'La recherche a échoué.'}
+          message={search.error ?? t.searchFailedError}
           onRetry={() => searchRecipes(debouncedQuery)}
         />
       );
@@ -143,11 +139,11 @@ export function DiscoverScreen({
         ListHeaderComponent={
           <View style={[styles.resultsHeader, { marginBottom: spacing.sm }]}>
             <Text variant="caption" muted style={styles.resultsCount}>
-              {`${results.length} recette${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}`}
+              {t.resultsFound(results.length)}
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Réinitialiser la recherche"
+              accessibilityLabel={t.clearAll}
               hitSlop={8}
               onPress={resetSearch}
             >
@@ -155,7 +151,7 @@ export function DiscoverScreen({
                 variant="caption"
                 style={[styles.resetLink, { color: colors.primary }]}
               >
-                Tout effacer
+                {t.clearAll}
               </Text>
             </Pressable>
           </View>
@@ -183,15 +179,15 @@ export function DiscoverScreen({
             </View>
             <View style={{ gap: spacing.xs, alignItems: 'center' }}>
               <Text variant="subtitle" style={styles.centerText}>
-                Aucune recette trouvée
+                {t.noRecipeFound}
               </Text>
               <Text variant="body" muted style={styles.centerText}>
-                Essayez un autre mot-clé ou élargissez vos filtres.
+                {t.noRecipeFoundHint}
               </Text>
             </View>
             <Button
               variant="secondary"
-              title="Réinitialiser les filtres"
+              title={t.resetFilters}
               onPress={resetSearch}
               style={styles.fullWidth}
             />
@@ -219,10 +215,10 @@ export function DiscoverScreen({
         ]}
       >
         <View style={styles.spotlightTop}>
-          <Badge label="✨ Recette du jour" tone="neutral" />
+          <Badge label={t.dailyRecipe} tone="neutral" />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Tirer une autre recette"
+            accessibilityLabel={t.anotherRecipe}
             disabled={isLoading}
             hitSlop={8}
             onPress={loadDailyRecipe}
@@ -240,7 +236,7 @@ export function DiscoverScreen({
               variant="caption"
               style={[styles.shuffleText, { color: colors.primary }]}
             >
-              {isLoading ? '…' : '↻ Autre'}
+              {isLoading ? '…' : t.anotherRecipe}
             </Text>
           </Pressable>
         </View>
@@ -248,7 +244,7 @@ export function DiscoverScreen({
         {recipe ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Recette du jour : ${recipe.title}`}
+            accessibilityLabel={`${t.dailyRecipe} : ${recipe.title}`}
             onPress={() => openRecipe(recipe)}
             style={({ pressed }) => [
               styles.spotlightBody,
@@ -294,13 +290,13 @@ export function DiscoverScreen({
         {daily.status === 'error' ? (
           <StatusView
             kind="error"
-            message={daily.error ?? 'Impossible de charger la recette.'}
+            message={daily.error ?? t.loadRecipesError}
             onRetry={loadDailyRecipe}
           />
         ) : null}
 
         {!recipe && daily.status !== 'error' ? (
-          <StatusView kind="loading" message="Sélection en cours…" />
+          <StatusView kind="loading" message={t.selectingDaily} />
         ) : null}
       </View>
     );
@@ -310,17 +306,17 @@ export function DiscoverScreen({
     <View style={{ gap: spacing.md, marginBottom: spacing.xs }}>
       <View style={styles.greetingBlock}>
         <Text variant="title">
-          {`Bonjour, ${getFirstName(currentUser?.name)} 👋`}
+          {`${t.greetingPrefix} ${getFirstName(currentUser?.name)} 👋`}
         </Text>
         <Text variant="caption" muted>
-          Qu’est-ce qu’on cuisine aujourd’hui ?
+          {t.greetingSubtitle}
         </Text>
       </View>
 
       {renderSpotlight()}
 
       <View style={styles.sectionHeader}>
-        <Text variant="subtitle">Catégories</Text>
+        <Text variant="subtitle">{t.categoriesTitle}</Text>
         <Badge label={String(CATEGORIES.length)} tone="neutral" />
       </View>
     </View>
@@ -330,28 +326,8 @@ export function DiscoverScreen({
     <AppLayout
       header={
         <Header
-          title="Découvrir"
+          title={t.discover}
           onBack={isSearching ? resetSearch : undefined}
-          right={
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Profil"
-              hitSlop={8}
-              onPress={() => rootNavigation.navigate('Profile')}
-              style={({ pressed }) => [
-                styles.avatarButton,
-                {
-                  backgroundColor: colors.surfaceAlt,
-                  borderColor: colors.primary,
-                  opacity: pressed ? 0.75 : 1,
-                },
-              ]}
-            >
-              <Text style={[styles.avatarInitial, { color: colors.primary }]}>
-                {getInitial(currentUser?.name)}
-              </Text>
-            </Pressable>
-          }
         />
       }
     >
@@ -382,18 +358,6 @@ export function DiscoverScreen({
 const styles = StyleSheet.create({
   content: {
     flex: 1,
-  },
-  avatarButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    borderWidth: 1.5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarInitial: {
-    fontSize: 16,
-    fontWeight: '700',
   },
   greetingBlock: {
     gap: 2,

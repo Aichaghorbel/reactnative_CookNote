@@ -20,7 +20,9 @@ type ShoppingState = {
 type ShoppingActions = {
   addRecipe: (userId: string, recipe: ShoppingRecipe) => void;
   toggleItem: (userId: string, itemId: string) => void;
+  toggleItems: (userId: string, itemIds: readonly string[]) => void;
   removeItem: (userId: string, itemId: string) => void;
+  removeItems: (userId: string, itemIds: readonly string[]) => void;
   removeChecked: (userId: string) => void;
   clear: (userId: string) => void;
 };
@@ -82,8 +84,24 @@ export const useShoppingStore = create<ShoppingStore>()(
           );
         },
 
+        toggleItems(userId, itemIds) {
+          const target = new Set(itemIds);
+          update(userId, items => {
+            const matching = items.filter(item => target.has(item.id));
+            const nextChecked = !matching.every(item => item.checked);
+            return items.map(item =>
+              target.has(item.id) ? { ...item, checked: nextChecked } : item,
+            );
+          });
+        },
+
         removeItem(userId, itemId) {
           update(userId, items => items.filter(item => item.id !== itemId));
+        },
+
+        removeItems(userId, itemIds) {
+          const target = new Set(itemIds);
+          update(userId, items => items.filter(item => !target.has(item.id)));
         },
 
         removeChecked(userId) {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/atoms';
+import { useTranslation } from '@/i18n';
 import { useTheme } from '@/theme';
 import type { ShoppingItem } from '@/types';
 import { formatQuantity } from '@/utils/scaleQuantity';
@@ -13,6 +14,7 @@ type Props = {
 
 export function ShoppingRow({ item, onToggle, onRemove }: Props) {
   const { colors, spacing, radius } = useTheme();
+  const { t } = useTranslation();
   const quantity = `${formatQuantity(item.quantity)} ${item.unit}`.trim();
 
   return (
@@ -48,7 +50,7 @@ export function ShoppingRow({ item, onToggle, onRemove }: Props) {
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Supprimer ${item.name}`}
+        accessibilityLabel={`${t.delete} ${item.name}`}
         hitSlop={8}
         onPress={() => onRemove(item.id)}
         style={{ padding: spacing.md }}
