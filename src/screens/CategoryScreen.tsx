@@ -4,15 +4,17 @@ import { useShallow } from 'zustand/react/shallow';
 import { StatusView } from '@/components/molecules';
 import { Header, RecipeList } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type { DiscoverStackParamList } from '@/navigation/types';
 import { useRecipesStore } from '@/store/useRecipesStore';
-import { CATEGORY_LABELS, type Recipe } from '@/types';
+import type { Recipe } from '@/types';
 
 export function CategoryScreen({
   navigation,
   route,
 }: NativeStackScreenProps<DiscoverStackParamList, 'Category'>) {
   const { category } = route.params;
+  const { t } = useTranslation();
   const { result, loadCategory } = useRecipesStore(
     useShallow(s => ({ result: s.category, loadCategory: s.loadCategory })),
   );
@@ -35,7 +37,7 @@ export function CategoryScreen({
       return (
         <StatusView
           kind="error"
-          message={result.error ?? 'Impossible de charger les recettes.'}
+          message={result.error ?? t.loadRecipesError}
           onRetry={() => loadCategory(category)}
         />
       );
@@ -46,7 +48,7 @@ export function CategoryScreen({
         onPressRecipe={openRecipe}
         padded={false}
         ListEmptyComponent={
-          <StatusView kind="empty" message="Aucune recette dans cette catégorie." />
+          <StatusView kind="empty" message={t.emptyCategory} />
         }
       />
     );
@@ -54,7 +56,7 @@ export function CategoryScreen({
 
   return (
     <AppLayout
-      header={<Header title={CATEGORY_LABELS[category]} onBack={() => navigation.goBack()} />}
+      header={<Header title={t.categories[category]} onBack={() => navigation.goBack()} />}
     >
       {renderContent()}
     </AppLayout>

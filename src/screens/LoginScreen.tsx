@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { Button, Text } from '@/components/atoms';
 import { FormField, PasswordInput } from '@/components/molecules';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type { AuthStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useTheme } from '@/theme';
@@ -14,6 +15,7 @@ type Errors = { email?: string; password?: string };
 
 export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackParamList, 'Login'>) {
   const { colors, radius, spacing } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
@@ -32,7 +34,7 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
   const submit = () => {
     const next: Errors = {
       email: validateEmail(email) ?? undefined,
-      password: password.length === 0 ? 'Le mot de passe est obligatoire.' : undefined,
+      password: password.length === 0 ? t.passwordRequired : undefined,
     };
     setErrors(next);
     if (!next.email && !next.password) {
@@ -59,7 +61,7 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
           CookNote
         </Text>
         <Text variant="body" muted style={styles.subtitle}>
-          Connectez-vous pour retrouver vos recettes, courses et carnet.
+          {t.loginSubtitle}
         </Text>
       </View>
 
@@ -76,7 +78,7 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
         ]}
       >
         <FormField
-          label="Email"
+          label={t.emailLabel}
           placeholder="etudiant@exemple.com"
           value={email}
           onChangeText={setEmail}
@@ -87,11 +89,11 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
         />
         <View style={{ gap: spacing.xs }}>
           <Text variant="caption" style={[styles.label, { color: colors.textMuted }]}>
-            Mot de passe
+            {t.passwordLabel}
           </Text>
           <PasswordInput
-            placeholder="Votre mot de passe"
-            accessibilityLabel="Mot de passe"
+            placeholder={t.passwordPlaceholder}
+            accessibilityLabel={t.passwordLabel}
             value={password}
             onChangeText={setPassword}
             error={errors.password}
@@ -104,16 +106,16 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
             {error}
           </Text>
         ) : null}
-        <Button title="Se connecter" onPress={submit} loading={status === 'loading'} />
+        <Button title={t.signIn} onPress={submit} loading={status === 'loading'} />
       </View>
 
       <View style={[styles.footer, { gap: spacing.sm }]}>
         <Text variant="caption" muted style={styles.footerText}>
-          Pas encore de compte ?
+          {t.noAccountYet}
         </Text>
         <Button
           variant="secondary"
-          title="Créer un compte"
+          title={t.createAccount}
           onPress={() => navigation.navigate('Register')}
         />
       </View>

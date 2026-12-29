@@ -18,6 +18,7 @@ import {
 } from '@/components/molecules';
 import { Header } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
+import { useTranslation } from '@/i18n';
 import type { MyRecipesStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/useAuthStore';
 import {
@@ -43,6 +44,7 @@ export function MyRecipesScreen({
   navigation,
 }: NativeStackScreenProps<MyRecipesStackParamList, 'MyRecipesList'>) {
   const rootNavigation = useNavigation();
+  const { t } = useTranslation();
   const { colors, radius, spacing } = useTheme();
   const userId = useAuthStore(s => s.sessionUserId);
   const [segment, setSegment] = useState<TabKey>('favorites');
@@ -87,10 +89,16 @@ export function MyRecipesScreen({
 
   const options = useMemo<readonly SegmentOption<TabKey>[]>(
     () => [
-      { value: 'favorites', label: `❤️ Favoris (${favoriteRecipes.length})` },
-      { value: 'created', label: `👨‍🍳 Créées (${userRecipes.length})` },
+      {
+        value: 'favorites',
+        label: `❤️ ${t.favorites} (${favoriteRecipes.length})`,
+      },
+      {
+        value: 'created',
+        label: `👨‍🍳 ${t.createdTab} (${userRecipes.length})`,
+      },
     ],
-    [favoriteRecipes.length, userRecipes.length],
+    [favoriteRecipes.length, t.createdTab, t.favorites, userRecipes.length],
   );
 
   const openDetail = useCallback(
@@ -105,12 +113,12 @@ export function MyRecipesScreen({
         return;
       }
       showDialog(
-        'Supprimer cette recette ?',
-        `« ${recipe.title} » sera définitivement supprimée.`,
+        t.deleteRecipeTitle,
+        t.deleteRecipeMsg(recipe.title),
         [
-          { text: 'Annuler', style: 'cancel' },
+          { text: t.cancel, style: 'cancel' },
           {
-            text: 'Supprimer',
+            text: t.delete,
             style: 'destructive',
             onPress: () => {
               deleteUserRecipe(userId, recipe.id);
@@ -120,7 +128,7 @@ export function MyRecipesScreen({
         ],
       );
     },
-    [userId, deleteUserRecipe, removeFavorite],
+    [userId, deleteUserRecipe, removeFavorite, t],
   );
 
   const renderFavoriteItem = useCallback<ListRenderItem<Recipe>>(
@@ -132,7 +140,7 @@ export function MyRecipesScreen({
         rightAction={
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Retirer ${item.title} des favoris`}
+            accessibilityLabel={t.removeFromFavorites}
             hitSlop={10}
             onPress={() => {
               if (userId) {
@@ -166,7 +174,7 @@ export function MyRecipesScreen({
           <>
             <Button
               variant="secondary"
-              title="Modifier"
+              title={t.edit}
               onPress={() =>
                 navigation.navigate('RecipeForm', { recipeId: item.id })
               }
@@ -174,7 +182,7 @@ export function MyRecipesScreen({
             />
             <Button
               variant="danger"
-              title="Supprimer"
+              title={t.delete}
               onPress={() => confirmDelete(item)}
               style={styles.cardActionBtn}
             />
@@ -182,7 +190,7 @@ export function MyRecipesScreen({
         }
       />
     ),
-    [confirmDelete, navigation, openDetail],
+    [confirmDelete, navigation, openDetail, t.delete, t.edit],
   );
 
   const renderEmptyCard = (
@@ -235,13 +243,13 @@ export function MyRecipesScreen({
       favoriteIds.length > favoriteRecipes.length && favoriteIds.length > 0;
 
     if (hasUnresolvedIds && catalog.status === 'loading') {
-      return <StatusView kind="loading" message="Chargement des favoris…" />;
+      return <StatusView kind="loading" message={t.loadingFavorites} />;
     }
     if (hasUnresolvedIds && catalog.status === 'error') {
       return (
         <StatusView
           kind="error"
-          message={catalog.error ?? 'Impossible de charger les favoris.'}
+          message={catalog.error ?? t.loadFavoritesError}
           onRetry={loadCatalog}
         />
       );
@@ -259,9 +267,9 @@ export function MyRecipesScreen({
         }
         ListEmptyComponent={renderEmptyCard(
           '🤍',
-          'Aucun favori pour l’instant',
-          'Appuyez sur le cœur dans une recette pour la retrouver ici rapidement.',
-          'Explorer les recettes',
+          t.noFavoritesTitle,
+          t.noFavoritesSubtitle,
+          t.exploreRecipes,
           () =>
             rootNavigation.navigate('Tabs', {
               screen: 'Discover',
@@ -285,9 +293,9 @@ export function MyRecipesScreen({
       }
       ListEmptyComponent={renderEmptyCard(
         '👨‍🍳',
-        'Aucune recette créée',
-        'Ajoutez vos propres recettes avec ingrédients et étapes personnalisés.',
-        'Créer ma première recette',
+        t.noCreatedTitle,
+        t.noCreatedSubtitle,
+        t.createFirstRecipe,
         () => navigation.navigate('RecipeForm'),
         'primary',
       )}
@@ -298,11 +306,11 @@ export function MyRecipesScreen({
     <AppLayout
       header={
         <Header
-          title="Mes recettes"
+          title={t.myRecipes}
           right={
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Nouvelle recette"
+              accessibilityLabel={t.newRecipe}
               hitSlop={8}
               onPress={() => navigation.navigate('RecipeForm')}
               style={({ pressed }) => [
