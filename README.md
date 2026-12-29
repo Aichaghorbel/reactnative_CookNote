@@ -2,7 +2,7 @@
 
 
 
-### Ce qui a été implémenté
+### Fonctionnalités
 
 #### 1. Store Zustand du carnet (`src/store/useJournalStore.ts`)
 - Types métier `JournalEntry`, `Rating` (`1 | 2 | 3 | 4 | 5`) et `JournalEntryInput` (`Omit<JournalEntry, 'id'>`) dans `src/types/journal.ts`.
