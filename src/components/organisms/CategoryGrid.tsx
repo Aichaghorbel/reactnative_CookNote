@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import { FlatList, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/atoms';
 import { useTheme } from '@/theme';
@@ -8,15 +8,18 @@ const CATEGORY_ITEMS: Category[] = [...CATEGORIES];
 
 type Props = {
   onPressCategory: (category: Category) => void;
+  ListHeaderComponent?: ReactElement;
 };
 
-export function CategoryGrid({ onPressCategory }: Props) {
+export function CategoryGrid({ onPressCategory, ListHeaderComponent }: Props) {
   const { colors, spacing, radius } = useTheme();
 
   return (
     <FlatList
       data={CATEGORY_ITEMS}
       numColumns={2}
+      ListHeaderComponent={ListHeaderComponent}
+      keyboardShouldPersistTaps="handled"
       keyExtractor={category => category}
       columnWrapperStyle={{ gap: spacing.sm }}
       contentContainerStyle={{ gap: spacing.sm }}

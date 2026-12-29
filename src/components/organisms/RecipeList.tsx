@@ -34,6 +34,7 @@ export function RecipeList({
   return (
     <FlatList
       data={recipes}
+      keyboardShouldPersistTaps="handled"
       keyExtractor={recipe => recipe.id}
       renderItem={renderItem}
       ItemSeparatorComponent={ItemSeparator}

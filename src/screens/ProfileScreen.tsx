@@ -5,12 +5,14 @@ import { Button, Text } from '@/components/atoms';
 import { Header } from '@/components/organisms';
 import { AppLayout } from '@/components/templates/AppLayout';
 import type { RootStackParamList } from '@/navigation/types';
+import { useAuthStore } from '@/store/useAuthStore';
 import { useTheme } from '@/theme';
 
 export function ProfileScreen({
   navigation,
 }: NativeStackScreenProps<RootStackParamList, 'Profile'>) {
   const { mode, setMode, colors, spacing } = useTheme();
+  const logout = useAuthStore(s => s.logout);
 
   return (
     <AppLayout
@@ -35,6 +37,7 @@ export function ProfileScreen({
         title="Scanner un QR code"
         onPress={() => navigation.navigate('Scan')}
       />
+      <Button variant="ghost" title="Se déconnecter" onPress={logout} />
     </AppLayout>
   );
 }
